@@ -1,0 +1,25 @@
+{# 일정 카드 하나. ev: logic.decorate()를 거친 dict, here: 수정·삭제 뒤 돌아올 주소 #}
+<article class="card{% if ev.is_past %} past{% endif %}{% if ev.incomplete %} incomplete{% endif %}">
+    <div class="card-head">
+        <span class="dday{% if ev.is_today %} today{% endif %}">{{ ev.dday }}</span>
+        <h2>{{ ev.title }}</h2>
+    </div>
+    <p class="when">
+        <span class="{% if not ev.date %}missing{% endif %}">{{ ev.date_text }}</span>
+        <span class="{% if not ev.time %}missing{% endif %}">{{ ev.time_text }}</span>
+        · <span class="{% if not ev.place %}missing{% endif %}">{{ ev.place_text }}</span>
+    </p>
+    {% if ev.note %}<p class="note">{{ ev.note }}</p>{% endif %}
+    <div class="actions">
+        {% if ev.calendar_url %}
+            <a class="btn primary" href="{{ ev.calendar_url }}" target="_blank" rel="noopener">캘린더에 추가</a>
+        {% else %}
+            <button type="button" class="btn primary disabled" data-need-date>캘린더에 추가</button>
+        {% endif %}
+        <a class="btn" href="{{ url_for('edit', event_id=ev.id, next=here) }}">수정</a>
+        <form method="post" action="{{ url_for('delete', event_id=ev.id, next=here) }}"
+              data-confirm="'{{ ev.title }}' 일정을 삭제할까요?">
+            <button type="submit" class="btn danger">삭제</button>
+        </form>
+    </div>
+</article>

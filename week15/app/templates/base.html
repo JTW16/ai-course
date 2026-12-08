@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#2f6fed">
+    <title>{% block title %}캡처일정{% endblock %}</title>
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" href="{{ url_for('static', filename='icon-192.png') }}">
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='icon-192.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="top">
+        <a href="{{ url_for('index') }}" class="brand">캡처일정</a>
+    </header>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <div id="loading" class="loading" hidden>
+        <div class="spinner"></div>
+        <p>젬마가 읽는 중...</p>
+    </div>
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/service-worker.js')
+                    .catch(err => console.error('서비스 워커 등록 실패', err));
+            });
+        }
+        // 날짜가 없는 일정의 [캘린더에 추가]
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('[data-need-date]')) {
+                alert('날짜를 먼저 채워 주세요');
+            }
+        });
+        // 삭제 확인
+        document.addEventListener('submit', (e) => {
+            if (e.target.matches('[data-confirm]') && !confirm(e.target.dataset.confirm)) {
+                e.preventDefault();
+            }
+        });
+        // 뒤로 가기로 돌아왔을 때 로딩 화면이 남지 않게
+        window.addEventListener('pageshow', () => {
+            document.getElementById('loading').hidden = true;
+        });
+    </script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

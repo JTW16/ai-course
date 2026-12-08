@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}저장 결과 - 캡처일정{% endblock %}
+{% block content %}
+{% if events %}
+    <p class="ok">✅ 저장했어요{% if events|length > 1 %} ({{ events|length }}개){% endif %}</p>
+    <p class="hint">잘못 읽은 곳이 있으면 [수정]으로 고쳐 주세요. <span class="missing">?</span>는 젬마가 찾지 못한 칸이에요.</p>
+    <section class="list">
+        {% for ev in events %}
+            {% include "_event_card.html" %}
+        {% endfor %}
+    </section>
+{% else %}
+    <p class="empty">보여 줄 일정이 없어요. (모두 삭제했어요)</p>
+{% endif %}
+<a class="btn big" href="{{ url_for('index') }}">목록 보기</a>
+{% endblock %}

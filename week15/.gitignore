@@ -1,0 +1,18 @@
+# 실행 중 생기는 DB
+app/schedule.db
+*.db
+
+# 평가용 캡처와 정답 (개인정보)
+captures/
+eval/
+extract/answers.json
+
+# API 키
+.env
+*.key
+
+# 파이썬
+__pycache__/
+*.pyc
+.venv/
+venv/

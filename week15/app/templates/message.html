@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} - 캡처일정{% endblock %}
+{% block content %}
+<section class="message">
+    <h1>{{ title }}</h1>
+    <p>{{ message }}</p>
+</section>
+<a class="btn primary big" href="{{ url_for('index') }}">처음으로</a>
+{% endblock %}

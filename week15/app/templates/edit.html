@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}일정 수정 - 캡처일정{% endblock %}
+{% block content %}
+<h1 class="page-title">일정 수정</h1>
+<form class="edit" method="post" action="{{ url_for('edit', event_id=event.id, next=back) }}">
+    <label>제목
+        <input type="text" name="title" value="{{ event.title }}" required maxlength="100">
+    </label>
+    <label>날짜
+        <input type="date" name="date" value="{{ event.date or '' }}">
+    </label>
+    <label>시간
+        <input type="time" name="time" value="{{ event.time or '' }}">
+    </label>
+    <label>장소
+        <input type="text" name="place" value="{{ event.place or '' }}" maxlength="100">
+    </label>
+    <label>메모
+        <textarea name="note" rows="2" maxlength="300">{{ event.note or '' }}</textarea>
+    </label>
+    <p class="hint">모르는 칸은 비워 두면 <span class="missing">?</span>로 표시돼요.</p>
+    <div class="actions">
+        <button type="submit" class="btn primary">저장</button>
+        <a class="btn" href="{{ back }}">취소</a>
+    </div>
+</form>
+{% endblock %}
