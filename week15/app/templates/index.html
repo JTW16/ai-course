@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>캡처일정</title>
+    <link rel="manifest" href="/static/manifest.json">
+</head>
+<body>
+    <h1>캡처일정 (PWA)</h1>
+    <p>공유 기능을 테스트하려면 앱을 설치한 후 사진 공유를 시도하세요.</p>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/service-worker.js')
+                    .then(reg => console.log('SW registered!', reg))
+                    .catch(err => console.error('SW registration failed!', err));
+            });
+        }
+    </script>
+</body>
+</html>
