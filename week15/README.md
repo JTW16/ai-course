@@ -2,6 +2,8 @@
 
 대화 캡처를 공유하면 젬마4가 날짜·시간·장소를 읽어 저장하고, 버튼 한 번으로 구글 캘린더 새 일정 화면을 채워 여는 모바일 웹(PWA). 기획은 [SPEC.md](SPEC.md), 진행 기록은 [PROGRESS.md](PROGRESS.md).
 
+https://unscrew-darling-monsoon.ngrok-free.dev
+
 ## 1. 설치
 
 Python 3.10 이상. `week15` 폴더에서:
